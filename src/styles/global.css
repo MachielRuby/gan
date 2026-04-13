@@ -1,0 +1,94 @@
+/* ─── reset ──────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── fullscreen layered shell ────────────────────────────────────────── */
+.app-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Layer 1 – camera feed */
+.camera-feed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirror so it feels like a mirror */
+  z-index: 1;
+}
+
+/* Layer 2 – Three.js scene (alpha transparent) */
+.scene-host {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.scene-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Layer 3 – hand skeleton 2-D overlay */
+.skeleton-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Layer 4 – HUD */
+.hud {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-badge {
+  padding: 7px 20px;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* lil-gui theme strip */
+.lil-gui {
+  --background-color: rgba(18, 12, 8, 0.82);
+  --widget-color: rgba(255, 255, 255, 0.08);
+  --text-color: #ede0cc;
+  --title-background-color: rgba(220, 170, 90, 0.18);
+  --hover-color: rgba(255, 255, 255, 0.12);
+  pointer-events: all;
+}
+
